@@ -14,7 +14,20 @@ type ReportPayload = {
 
 const reportClientEvent = httpsCallable(functions, "reportClientEvent");
 
+// 社群平台／搜尋引擎的爬蟲會真的執行網頁程式，但不帶網站來源（Referer），
+// 登入服務一定拒絕它；這不是真的使用者遇到問題，不要推告警。
+const CRAWLER_UA =
+    /bot\b|crawler|spider|crawling|facebookexternalhit|meta-externalads|meta-webindexer|meta-externalagent|HeadlessChrome|Lighthouse|Google-InspectionTool|Chrome-Lighthouse/i;
+
+export function isCrawlerUserAgent(ua: string = navigator.userAgent || ""): boolean {
+    return CRAWLER_UA.test(ua);
+}
+
 export function reportServiceEvent(payload: ReportPayload): void {
+    if (isCrawlerUserAgent()) {
+        console.info("[telemetry] 爬蟲瀏覽，略過回報：", payload.title);
+        return;
+    }
     reportClientEvent({
         ...payload,
         url: window.location.href,

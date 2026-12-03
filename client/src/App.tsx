@@ -70,7 +70,11 @@ function App() {
             if (!navigator.onLine || reportedNetworkFailure) return;
             reportedNetworkFailure = true;
           }
-          const isReferrerBlocked = errorCode.startsWith("auth/requests-from-referrer-");
+          // Google 現在對來源不符回「Permission denied on the service.」，
+          // SDK 轉成 auth/permission-denied-on-the-service.（結尾有句點）
+          const isReferrerBlocked =
+            errorCode.startsWith("auth/requests-from-referrer-") ||
+            errorCode.startsWith("auth/permission-denied-on-the-service");
           reportServiceEvent({
             status: isNetwork ? "warning" : "failed",
             title: "匿名登入失敗",
