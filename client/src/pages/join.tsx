@@ -48,7 +48,7 @@ export default function Join() {
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="playful-card p-8 space-y-6 text-center">
+          <div className="playful-card p-5 sm:p-8 space-y-6 text-center">
             <div className="w-16 h-16 mx-auto rounded-2xl bg-blue-100 flex items-center justify-center">
               <KeyRound className="w-8 h-8 text-blue-600" />
             </div>
@@ -62,6 +62,7 @@ export default function Join() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <Input
+                aria-label="房間代碼"
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 placeholder="K3X7"

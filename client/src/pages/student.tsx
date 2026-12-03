@@ -702,7 +702,7 @@ export default function Student() {
                           >
                             {String.fromCharCode(65 + index)}
                           </span>
-                          <span className="flex-1 text-base sm:text-[0.95rem] font-extrabold text-slate-900 break-words leading-snug">
+                          <span className="flex-1 min-w-0 text-base sm:text-[0.95rem] font-extrabold text-slate-900 break-words leading-snug">
                             {option}
                           </span>
                           {isAnswered ? (
