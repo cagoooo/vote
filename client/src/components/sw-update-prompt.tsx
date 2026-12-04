@@ -114,41 +114,49 @@ export function SwUpdatePrompt() {
 
     return (
         <AnimatePresence>
+            <div className="fixed inset-x-0 bottom-0 z-[10000] flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pointer-events-none">
             <motion.div
                 initial={{ y: 100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 100, opacity: 0 }}
                 transition={{ type: "spring", damping: 20, stiffness: 200 }}
-                className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] w-[calc(100%-2rem)] max-w-md pointer-events-auto"
+                role="status"
+                aria-live="polite"
+                className="w-full max-w-md pointer-events-auto"
             >
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-2xl px-4 py-3 flex items-center gap-3">
-                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-                        <RefreshCw className={`w-5 h-5 ${updating ? "animate-spin" : ""}`} />
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl shadow-2xl p-4">
+                    <div className="flex items-start gap-3">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center" aria-hidden="true">
+                            <RefreshCw className={`w-5 h-5 ${updating ? "animate-spin" : ""}`} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <p className="font-bold text-base">有新版可用</p>
+                            <p className="text-sm text-blue-100 leading-snug">{updating ? "更新中，即將重新整理…" : "更新後即可使用最新功能。"}</p>
+                        </div>
+                        <button
+                            onClick={() => setDismissed(true)}
+                            disabled={updating}
+                            className="-mt-2 -mr-2 grid h-11 w-11 place-items-center rounded-full text-white/80 hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50"
+                            aria-label="稍後再說"
+                            type="button"
+                        >
+                            <X className="w-5 h-5" />
+                        </button>
                     </div>
-                    <div className="flex-1 min-w-0">
-                        <p className="font-bold text-sm">🚀 有新版可用</p>
-                        <p className="text-xs text-blue-100">{updating ? "更新中…即將重新整理" : "點擊更新以使用最新功能"}</p>
-                    </div>
+                    <div className="mt-3 flex justify-end">
                     <Button
                         size="sm"
                         variant="secondary"
                         onClick={handleUpdate}
                         disabled={updating}
-                        className="bg-white text-blue-700 hover:bg-blue-50 disabled:opacity-70 font-semibold flex-shrink-0"
+                        className="h-11 w-full sm:w-auto sm:min-w-32 bg-white text-blue-700 hover:bg-blue-50 disabled:opacity-70 font-bold"
                     >
                         {updating ? "更新中…" : "立即更新"}
                     </Button>
-                    <button
-                        onClick={() => setDismissed(true)}
-                        disabled={updating}
-                        className="text-white/70 hover:text-white flex-shrink-0 p-1 disabled:opacity-50"
-                        aria-label="稍後再說"
-                        type="button"
-                    >
-                        <X className="w-4 h-4" />
-                    </button>
+                    </div>
                 </div>
             </motion.div>
+            </div>
         </AnimatePresence>
     );
 }

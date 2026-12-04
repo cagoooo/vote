@@ -3,7 +3,6 @@ import { Switch, Route, Router } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
-import { FloatingAdButton } from "@/components/floating-ad-button";
 import { auth, loginAnonymously } from "./lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import { SwUpdatePrompt, VersionBadge } from "@/components/sw-update-prompt";
@@ -117,7 +116,6 @@ function App() {
         <AppRouter />
         <SiteFooter />
       </Router>
-      <FloatingAdButton />
       <SwUpdatePrompt />
       <VersionBadge />
       <Toaster />
