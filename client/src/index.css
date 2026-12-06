@@ -9,12 +9,23 @@
 
   html, body {
     font-family: "Nunito", -apple-system, "PingFang TC", "Helvetica Neue", sans-serif;
+    /* 防止任何元素把頁面撐寬，造成手機可以左右滑、整頁歪一邊 */
+    overflow-x: hidden;
     /* 鎖定亮色：覆蓋 OS 深色偏好對 native widgets（input / scrollbar / autofill）的影響 */
     color-scheme: light only;
   }
 
   /* 根字級隨螢幕放大：Tailwind 的字級與間距都用 rem，一行就讓全站在電腦上放大 */
-  html { font-size: 16px; }
+  html {
+    font-size: 16px;
+    /* iPhone 橫放時不要自動把字放大 */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @supports (overflow-x: clip) {
+    html, body { overflow-x: clip; }
+  }
   @media (min-width: 768px) { html { font-size: 17px; } }
   @media (min-width: 1200px) { html { font-size: 18px; } }
 
@@ -63,7 +74,8 @@
   }
 
   .page-container {
-    @apply container mx-auto p-6 animate-fade-in relative z-10;
+    /* 手機外框只留一層窄邊，把寬度讓給內容 */
+    @apply container mx-auto px-3 py-4 sm:p-6 animate-fade-in relative z-10;
   }
 
   /* ==== Playful Campus 設計系統 ==== */
@@ -130,6 +142,16 @@
   .playful-stat-chip {
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-slate-600;
     background: #F1F5F9;
+  }
+}
+
+/* iPhone／iPad 遇到字小於 16px 的輸入框會自動放大整頁，
+   換頁後放大不會還原，畫面就會偏一邊、被切掉。觸控裝置一律把小字輸入框提到 16px。 */
+@media (pointer: coarse) {
+  input.text-sm, input.text-xs,
+  textarea.text-sm, textarea.text-xs,
+  select.text-sm, select.text-xs {
+    font-size: 16px;
   }
 }
 

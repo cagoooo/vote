@@ -371,9 +371,9 @@ export default function Teacher() {
 
   return (
     <div className="playful-shell">
-      <div className="page-container max-w-[min(1320px,94vw)]">
+      <div className="page-container max-w-full sm:max-w-[min(1320px,94vw)]">
       {/* Playful 玻璃感頂列：logo + 品牌 + 連續打卡 chip */}
-      <header className="playful-topbar -mx-6 px-4 sm:px-6 py-3 mb-6 flex items-center justify-between gap-3 rounded-none">
+      <header className="playful-topbar -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 sm:py-3 mb-4 sm:mb-6 flex items-center justify-between gap-3 rounded-none">
         <a href="https://www.smes.tyc.edu.tw/" target="_blank" rel="noopener noreferrer"
           className="flex items-center gap-3 group">
           <img
@@ -455,7 +455,7 @@ export default function Teacher() {
       {!createdQuestion ? (
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Playful Hero 問候卡 */}
-          <div className="playful-card p-6 sm:p-8 flex items-center justify-between gap-4 overflow-hidden">
+          <div className="playful-card p-5 sm:p-8 flex items-center justify-between gap-4 overflow-hidden">
             <div className="min-w-0">
               <div className="text-sm text-blue-700 font-extrabold mb-2">👋 嗨，老師！</div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
@@ -620,7 +620,7 @@ export default function Teacher() {
           )}
 
           {(formMode === "quick" || wizardStep === 2) && (
-          <Card className="p-6 rounded-3xl border-0 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
+          <Card className="p-4 sm:p-6 rounded-3xl border-0 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
             <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
               <h2 className="text-base font-extrabold flex items-center gap-2 text-slate-900">
                 🎲 選項設置
@@ -758,7 +758,7 @@ export default function Teacher() {
 
           {/* wizard step 3：摘要預覽 */}
           {formMode === "wizard" && wizardStep === 3 && (
-            <Card className="p-6 bg-gradient-to-br from-emerald-50 to-blue-50 border-emerald-200">
+            <Card className="p-4 sm:p-6 bg-gradient-to-br from-emerald-50 to-blue-50 border-emerald-200">
               <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5" />準備建立 — 確認以下設定
               </h3>

@@ -262,13 +262,14 @@ export function ScreenshotUpload({ onImageSelect }: ScreenshotUploadProps) {
   };
 
   return (
-    <Card ref={cardRef} className="p-6">
+    <Card ref={cardRef} className="p-4 sm:p-6">
       <div className="space-y-4">
-        <div className="flex items-center gap-4 flex-wrap">
+        {/* 手機：兩欄方格、按鈕等寬；平板以上恢復一排自動換行 */}
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4 [&>button:last-of-type]:col-span-2 sm:[&>button:last-of-type]:col-span-1">
           <Button
             type="button"
             onClick={() => setIsWhiteboardOpen(true)}
-            className="flex items-center gap-2 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
+            className="flex items-center justify-center gap-2 h-11 sm:h-10 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
           >
             <Edit3 className="h-4 w-4" />
             手寫白板
@@ -276,7 +277,7 @@ export function ScreenshotUpload({ onImageSelect }: ScreenshotUploadProps) {
           <Button
             type="button"
             onClick={() => handleScreenshot(false)}
-            className="flex items-center gap-2 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
+            className="flex items-center justify-center gap-2 h-11 sm:h-10 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
           >
             <Scissors className="h-4 w-4" />
             電腦截圖
@@ -284,7 +285,7 @@ export function ScreenshotUpload({ onImageSelect }: ScreenshotUploadProps) {
           <Button
             type="button"
             onClick={() => handleScreenshot(true)}
-            className="flex items-center gap-2 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
+            className="flex items-center justify-center gap-2 h-11 sm:h-10 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
           >
             <Smartphone className="h-4 w-4" />
             手機/平板截圖
@@ -292,7 +293,7 @@ export function ScreenshotUpload({ onImageSelect }: ScreenshotUploadProps) {
           <Button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-2 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
+            className="flex items-center justify-center gap-2 h-11 sm:h-10 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
           >
             <Camera className="h-4 w-4" />
             上傳圖片
@@ -300,7 +301,7 @@ export function ScreenshotUpload({ onImageSelect }: ScreenshotUploadProps) {
           <Button
             type="button"
             onClick={() => handlePaste()}
-            className="flex items-center gap-2 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
+            className="flex items-center justify-center gap-2 h-11 sm:h-10 transition-all duration-300 hover:shadow-md hover:scale-[1.02] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black hover:from-yellow-500 hover:via-amber-500 hover:to-yellow-600"
           >
             <Clipboard className="h-4 w-4" />
             貼上圖片

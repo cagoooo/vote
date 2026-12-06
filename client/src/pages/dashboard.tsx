@@ -162,9 +162,9 @@ export default function Dashboard() {
 
   return (
     <div className="playful-shell">
-      <div className="page-container max-w-[min(1320px,94vw)]">
+      <div className="page-container max-w-full sm:max-w-[min(1320px,94vw)]">
       {/* Playful 玻璃感頂列 */}
-      <header className="playful-topbar -mx-6 px-4 sm:px-6 py-3 mb-6 flex items-center justify-between gap-3 rounded-none">
+      <header className="playful-topbar -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 sm:py-3 mb-4 sm:mb-6 flex items-center justify-between gap-3 rounded-none">
         <Link href="/">
           <Button variant="ghost" size="sm" className="gap-1.5 rounded-full bg-white shadow-sm hover:bg-blue-50 text-slate-700 font-bold border border-slate-200">
             <ArrowLeft className="w-4 h-4" />回建立題目

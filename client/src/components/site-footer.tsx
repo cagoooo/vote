@@ -1,4 +1,5 @@
 import { useLocation } from "wouter";
+import { getAppVersion } from "@/components/sw-update-prompt";
 
 const SCHOOL_PAGE_URL =
     "https://cagoooo.github.io/Akai/";
@@ -13,7 +14,7 @@ export function SiteFooter() {
 
     return (
         <footer className="site-credit no-print w-full">
-            <div className="max-w-[min(1320px,94vw)] mx-auto px-4 pt-3 pb-4 text-center text-sm text-slate-400 border-t border-slate-200/60 mt-2">
+            <div className="max-w-full sm:max-w-[min(1320px,94vw)] mx-auto px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-sm text-slate-400 border-t border-slate-200/60 mt-2">
                 Made with{" "}
                 <span aria-label="愛心" className="site-credit__heart">
                     ❤️
@@ -27,6 +28,10 @@ export function SiteFooter() {
                 >
                     阿凱老師
                 </a>
+                {/* 手機不顯示左下角浮動版本號（會壓到內容），改放在頁尾 */}
+                <div className="sm:hidden mt-1 text-[11px] font-mono text-slate-300 select-all">
+                    v{getAppVersion()}
+                </div>
             </div>
         </footer>
     );

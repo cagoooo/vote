@@ -180,6 +180,9 @@ export default function Present() {
         };
     }, []);
 
+    // iPhone Safari 不支援網頁全螢幕，按了只會跳錯誤，乾脆不顯示按鈕
+    const fullscreenSupported = typeof document !== "undefined" && !!document.fullscreenEnabled;
+
     const toggleFullscreen = async () => {
         try {
             if (document.fullscreenElement) {
@@ -227,7 +230,7 @@ export default function Present() {
 
     return (
         <div
-            className={`playful-shell relative min-h-screen overflow-hidden ${
+            className={`playful-shell relative min-h-[100dvh] overflow-hidden ${
                 showControls ? "" : "cursor-none"
             }`}
             style={{ background: "linear-gradient(180deg, #FEF9E7 0%, #EFF6FF 100%)" }}
@@ -267,14 +270,14 @@ export default function Present() {
                         initial={{ y: -50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: -50, opacity: 0 }}
-                        className="playful-topbar fixed top-0 left-0 right-0 z-50 px-4 py-2 flex items-center justify-between gap-2"
+                        className="playful-topbar fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] flex items-center justify-between gap-2"
                     >
                         <Link href={`/?q=${id}`}>
                             <Button variant="ghost" size="sm" className="gap-1.5 rounded-full bg-white shadow-sm hover:bg-blue-50 text-slate-700 font-bold border border-slate-200">
-                                <ArrowLeft className="w-4 h-4" />回管理介面
+                                <ArrowLeft className="w-4 h-4" /><span className="hidden min-[400px]:inline">回管理介面</span><span className="min-[400px]:hidden">返回</span>
                             </Button>
                         </Link>
-                        <div className="text-xs text-slate-500 hidden sm:block font-bold">
+                        <div className="text-xs text-slate-500 font-bold truncate">
                             {total > 0 ? `${total} 人已投票` : "等待投票…"}
                         </div>
                         <div className="flex items-center gap-2">
@@ -287,25 +290,27 @@ export default function Present() {
                             >
                                 {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
                             </Button>
-                            <Button variant="outline" size="sm" onClick={toggleFullscreen} className="gap-1.5 rounded-full bg-white shadow-sm hover:bg-blue-50 text-slate-700 font-bold border border-slate-200">
+                            {fullscreenSupported && (
+                            <Button variant="outline" size="sm" onClick={toggleFullscreen} title={isFullscreen ? "離開全螢幕" : "全螢幕"} className="gap-1.5 rounded-full bg-white shadow-sm hover:bg-blue-50 text-slate-700 font-bold border border-slate-200">
                                 {isFullscreen ? (
                                     <>
-                                        <Minimize className="w-4 h-4" />離開全螢幕
+                                        <Minimize className="w-4 h-4" /><span className="hidden sm:inline">離開全螢幕</span>
                                     </>
                                 ) : (
                                     <>
-                                        <Maximize className="w-4 h-4" />全螢幕
+                                        <Maximize className="w-4 h-4" /><span className="hidden sm:inline">全螢幕</span>
                                     </>
                                 )}
                             </Button>
+                            )}
                         </div>
                     </motion.div>
                 )}
             </AnimatePresence>
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 p-6 lg:p-10 pt-20 min-h-screen">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-4 sm:gap-6 px-3 pb-6 pt-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-10 min-h-[100dvh]">
                 {/* 左：題目 + 即時統計 */}
-                <div className="space-y-6 min-w-0">
+                <div className="space-y-4 sm:space-y-6 min-w-0">
                     {/* Playful 投票進行中 chip */}
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-100">
                         <span className="w-2 h-2 rounded-full bg-red-500 animate-playful-pulse" />
@@ -372,11 +377,11 @@ export default function Present() {
                                         animate={{ width: `${pct}%` }}
                                         transition={{ duration: 0.6, ease: "easeOut" }}
                                     />
-                                    <div className="relative flex items-center gap-4 p-4 sm:p-5">
+                                    <div className="relative flex items-center gap-3 sm:gap-4 p-3 sm:p-5">
                                         <motion.div
                                             animate={justChanged ? { scale: [1, 1.2, 1] } : {}}
                                             transition={{ duration: 0.5 }}
-                                            className="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl text-white font-extrabold text-2xl sm:text-3xl grid place-items-center shadow-md relative"
+                                            className="flex-shrink-0 w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl text-white font-extrabold text-xl sm:text-3xl grid place-items-center shadow-md relative"
                                             style={{ background: isCorrect ? "#10B981" : isTop ? "#F59E0B" : palette.dot }}
                                         >
                                             {String.fromCharCode(65 + i)}
@@ -390,7 +395,7 @@ export default function Present() {
                                                 </motion.div>
                                             )}
                                         </motion.div>
-                                        <div className="flex-1 min-w-0 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 break-words">
+                                        <div className="flex-1 min-w-0 text-lg sm:text-2xl lg:text-3xl font-bold text-slate-900 break-words">
                                             {opt}
                                             {isCorrect && (
                                                 <CheckCircle2 className="inline-block w-7 h-7 ml-2 text-emerald-600" />
@@ -402,11 +407,11 @@ export default function Present() {
                                                 initial={justChanged ? { scale: 1.6, color: "#10B981" } : false}
                                                 animate={{ scale: 1, color: "#0F172A" }}
                                                 transition={{ duration: 0.5, type: "spring" }}
-                                                className="text-3xl sm:text-4xl lg:text-5xl font-black tabular-nums"
+                                                className="text-2xl sm:text-4xl lg:text-5xl font-black tabular-nums"
                                             >
-                                                {pct.toFixed(0)}<span className="text-lg sm:text-xl text-slate-500">%</span>
+                                                {pct.toFixed(0)}<span className="text-base sm:text-xl text-slate-500">%</span>
                                             </motion.div>
-                                            <div className="text-sm text-slate-500 tabular-nums">
+                                            <div className="text-xs sm:text-sm text-slate-500 tabular-nums">
                                                 {count} 票
                                             </div>
                                         </div>
@@ -419,12 +424,16 @@ export default function Present() {
                 </div>
 
                 {/* 右：倒數 + QR + 房間代碼 + 總票數 */}
-                <div className="flex-shrink-0 space-y-4" style={{ minWidth: 320, width: `min(${qrSize + 80}px, 100%)` }}>
+                {/* 手機／直向平板：整欄滿版置中；md 以上依 QR 大小決定欄寬，但最多佔 45% 畫面 */}
+                <div
+                    className="w-full max-w-md mx-auto md:mx-0 md:max-w-none md:w-[min(var(--qr-col),45vw)] min-w-0 space-y-4"
+                    style={{ ["--qr-col" as string]: `${qrSize + 80}px` } as React.CSSProperties}
+                >
                     {secondsLeft !== null && (
                         <motion.div
                             initial={{ scale: 0.8, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className={`rounded-3xl shadow-xl p-6 text-center text-white ${
+                            className={`rounded-3xl shadow-xl p-4 sm:p-6 text-center text-white ${
                                 secondsLeft === 0
                                     ? "bg-gradient-to-br from-slate-400 to-slate-500"
                                     : secondsLeft <= 10
@@ -438,14 +447,14 @@ export default function Present() {
                                 initial={{ scale: 1.5, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
                                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                                className="text-7xl font-black tabular-nums mt-1 drop-shadow-lg"
+                                className="text-6xl sm:text-7xl font-black tabular-nums mt-1 drop-shadow-lg"
                             >
                                 {secondsLeft === 0 ? "結束" : secondsLeft}
                             </motion.div>
                             {secondsLeft > 0 && <div className="text-xs opacity-75 mt-1">秒</div>}
                         </motion.div>
                     )}
-                    <div className="bg-white rounded-3xl shadow-xl p-6 text-center space-y-4">
+                    <div className="bg-white rounded-3xl shadow-xl p-4 sm:p-6 text-center space-y-4">
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs text-slate-500 font-extrabold uppercase tracking-widest">掃 QR 加入投票</span>
                             <div className="flex items-center gap-1 bg-slate-100 rounded-md p-0.5">
@@ -472,27 +481,32 @@ export default function Present() {
                                 </button>
                             </div>
                         </div>
-                        <div className="bg-white p-4 rounded-2xl mx-auto inline-block transition-all duration-300 shadow-inner">
-                            <QRCode value={voteUrl} size={qrSize} />
+                        <div className="bg-white p-3 sm:p-4 rounded-2xl mx-auto w-fit max-w-full transition-all duration-300 shadow-inner">
+                            <QRCode
+                                value={voteUrl}
+                                size={256}
+                                viewBox="0 0 256 256"
+                                style={{ display: "block", width: qrSize, maxWidth: "100%", height: "auto" }}
+                            />
                         </div>
                         {question.roomCode && (
                             <div className="rounded-2xl p-4" style={{ background: "linear-gradient(135deg,#EFF6FF,#FCE7F3)" }}>
                                 <div className="text-xs text-slate-600 font-bold mb-1">或輸入房間代碼</div>
-                                <div className="font-mono text-5xl font-black tracking-[0.3em] text-blue-900">
+                                <div className="font-mono text-4xl sm:text-5xl font-black tracking-[0.25em] pl-[0.25em] text-blue-900">
                                     {question.roomCode}
                                 </div>
                             </div>
                         )}
                     </div>
 
-                    <div className="rounded-3xl shadow-xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)" }}>
+                    <div className="rounded-3xl shadow-xl p-4 sm:p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)" }}>
                         <div className="text-xs font-extrabold uppercase tracking-widest opacity-90">已參與</div>
                         <motion.div
                             key={total}
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ type: "spring", stiffness: 260, damping: 15 }}
-                            className="text-7xl font-black tabular-nums mt-2 drop-shadow-lg"
+                            className="text-6xl sm:text-7xl font-black tabular-nums mt-2 drop-shadow-lg"
                         >
                             {total}
                         </motion.div>

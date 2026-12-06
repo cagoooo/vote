@@ -33,6 +33,20 @@
             ]
         },
         {
+            "collectionGroup": "votes",
+            "queryScope": "COLLECTION",
+            "fields": [
+                {
+                    "fieldPath": "questionId",
+                    "order": "ASCENDING"
+                },
+                {
+                    "fieldPath": "timestamp",
+                    "order": "ASCENDING"
+                }
+            ]
+        },
+        {
             "collectionGroup": "reactions",
             "queryScope": "COLLECTION",
             "fields": [

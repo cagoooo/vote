@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Switch, Route, Router } from "wouter";
+import { Switch, Route, Router, useLocation } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,6 +23,38 @@ const RouteFallback = () => (
     <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
   </div>
 );
+
+const isIOSDevice = () =>
+  /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+/**
+ * 換頁時的版面復原：
+ * 1. 捲回頁首（單頁網站換頁不會自己回到最上面）
+ * 2. iPhone／iPad 若還停在放大狀態（例如剛在輸入框打字被自動放大），
+ *    暫時加上 maximum-scale=1 讓 Safari 縮回 100%，再還原成可手動縮放。
+ */
+function RouteLayoutReset() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    if (!isIOSDevice()) return;
+    const scale = window.visualViewport?.scale ?? 1;
+    if (Math.abs(scale - 1) < 0.01 && window.scrollX === 0) return;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    if (!meta) return;
+    const original = meta.content;
+    meta.content = `${original}, maximum-scale=1`;
+    const timer = window.setTimeout(() => {
+      meta.content = original;
+    }, 400);
+    return () => {
+      window.clearTimeout(timer);
+      meta.content = original;
+    };
+  }, [location]);
+  return null;
+}
 
 function AppRouter() {
   return (
@@ -113,11 +145,17 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router base={base}>
-        <AppRouter />
-        <SiteFooter />
+        <RouteLayoutReset />
+        {/* 頁尾永遠貼在畫面底部，內容少時不會浮在半空中 */}
+        <div className="flex min-h-[100dvh] flex-col">
+          <main className="flex-1 min-w-0">
+            <AppRouter />
+          </main>
+          <SiteFooter />
+        </div>
+        <VersionBadge />
       </Router>
       <SwUpdatePrompt />
-      <VersionBadge />
       <Toaster />
     </QueryClientProvider>
   );

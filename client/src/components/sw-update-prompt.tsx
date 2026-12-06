@@ -3,6 +3,10 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
+
+export const getAppVersion = () =>
+    typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "dev";
 
 /**
  * Service Worker 更新提示
@@ -165,10 +169,13 @@ export function SwUpdatePrompt() {
  * 版本號小徽章 — 左下角，灰色低調，debug 用
  */
 export function VersionBadge() {
-    const version = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "dev";
+    const version = getAppVersion();
+    const [location] = useLocation();
+    // 投影模式要乾淨的大畫面；手機上會壓到內容，改顯示在頁尾
+    if (location.startsWith("/present/")) return null;
     return (
         <div
-            className="fixed bottom-2 left-2 z-[100] text-xs text-gray-400 hover:text-gray-600 font-mono select-none pointer-events-none"
+            className="no-print hidden sm:block fixed bottom-2 left-2 z-[100] text-xs text-gray-400 hover:text-gray-600 font-mono select-none pointer-events-none"
             title={`版本：${version}`}
         >
             v{version}
