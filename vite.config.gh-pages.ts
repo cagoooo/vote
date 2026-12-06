@@ -56,13 +56,9 @@ export default defineConfig({
                 navigateFallback: "/vote/index.html",
                 // Firestore / LINE / Google API 不快取，永遠走網路
                 navigateFallbackDenylist: [/^\/api/, /^\/_/],
-                runtimeCaching: [
-                    {
-                        // Firestore real-time / Auth API 永遠網路優先
-                        urlPattern: /^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com\/.*/,
-                        handler: "NetworkOnly",
-                    },
-                ],
+                // 不設 runtimeCaching：Firestore / 登入等外部請求完全不經過 SW，直接走網路。
+                // 以前用 NetworkOnly 接手 Firestore，會讓舊 SW 一直握著即時長連線，
+                // 新版 SW 按了「立即更新」也卡在 waiting 無法接手，使用者停在舊版。
                 // prompt 模式：兩者都 false，由 UI 完全控制 SW 接管時機
                 // 之前 clientsClaim:true 配 skipWaiting:false 會在手機上造成 lifecycle 異常 → 按更新後又跳更新提示
                 skipWaiting: false,
