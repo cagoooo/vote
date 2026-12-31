@@ -86,7 +86,7 @@
     "@grpc/grpc-js": "^1.13.6",
     "postcss-selector-parser": "^6.1.6",
     "workbox-build": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.14"
     }
   }
 }
